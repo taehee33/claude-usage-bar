@@ -1,5 +1,7 @@
 # usage-bar — 입력창 위 사용량 한 줄 (Claude Code mod)
 
+**한국어** · [English](README.en.md)
+
 Claude Code 입력창 바로 위 가운데에 5시간·주간 사용량을 막대와 초기화 시각과 함께 한 줄로 보여 주는 mod예요. 배경이나 테마는 바꾸지 않아요.
 
 ```
