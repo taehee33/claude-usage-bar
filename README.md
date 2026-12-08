@@ -37,3 +37,7 @@ claude plugin install usage-bar --marketplace taehee33/claude-usage-bar
 ## 참고
 
 - 사용량 값은 구독 계정에서만 나와요. 세션의 첫 응답을 받은 뒤부터 표시돼요.
+
+## 라이선스
+
+MIT — [LICENSE](LICENSE)

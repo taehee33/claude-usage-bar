@@ -2,5 +2,6 @@
   "name": "usage-bar",
   "version": "0.1.0",
   "description": "입력창 위에 5시간·주간 사용량을 막대와 초기화 시각으로 한 줄에 보여 주는 Claude Code mod",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "license": "MIT"
 }
