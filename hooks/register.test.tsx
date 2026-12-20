@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { bandParts, bandText, barColor } from './register'
+import { bandParts, bandText, darkBarColor } from './register'
 
 const AT = Date.parse('2026-12-08T10:00:00Z')
 const LIMITS = [
@@ -18,9 +18,11 @@ test('the line reads like the app', async () => {
 })
 
 test('the colour follows the usage', async () => {
-  expect(barColor(10)).toBe('#5dff95')
-  expect(barColor(50)).toBe('#ffd84d')
-  expect(barColor(80)).toBe('#ff6b5b')
+  expect(darkBarColor(10)).toBe('#5dff95')
+  expect(darkBarColor(39)).toBe('#5dff95')
+  expect(darkBarColor(40)).toBe('#ffd84d')
+  expect(darkBarColor(69)).toBe('#ffd84d')
+  expect(darkBarColor(70)).toBe('#ff6b5b')
 })
 
 test('the band reads the official rate limits, on one line', async ($, on) => {

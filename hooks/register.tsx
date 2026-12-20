@@ -41,12 +41,21 @@ export const bandParts = (list: Limit[]): BandPart[] =>
     return [{ name: LABELS[kind] ?? kind, pct: `${l.percentUsed}%`, filled, percent: p, ...(when === undefined ? {} : { when }) }]
   })
 
-const CREAM = '#ffe9b8'
+// The words use theme keys, which the app paints to suit its own light or dark mode.
+export type Palette = { text: string; muted: string; sep: string; empty: string; bar: (p: number) => string }
 const SEP = '   /   '
-// Green under 50 percent, yellow from 50, red from 80: the bar and its percent.
+// Green under 40 percent, yellow from 40, red from 70: the bar and its percent.
 // Filled and empty cells are the same square, told apart by colour alone.
-export const barColor = (p: number) => (p >= 80 ? '#ff6b5b' : p >= 50 ? '#ffd84d' : '#5dff95')
-const BAR_EMPTY = '#454d61'
+export const darkBarColor = (p: number) => (p >= 70 ? '#ff6b5b' : p >= 40 ? '#ffd84d' : '#5dff95')
+
+export const palette: Palette = {
+  text: 'text',
+  muted: 'subtle',
+  sep: 'subtle',
+  // The percent and its bar keep the same colours in both modes.
+  empty: '#454d61',
+  bar: darkBarColor,
+}
 
 const resetWords = (part: BandPart) => (part.when === undefined ? undefined : `${part.when}에 초기화`)
 
@@ -90,26 +99,27 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     await read($, now)
     const parts = bandParts(await read($, limits))
+    const c = palette
 
     // One Text with coloured runs inside, so the band stays a single line.
     return (
       <Box flexDirection="row" justifyContent="center" flexGrow={1}>
-        <Text color={CREAM} wrap="truncate-end">
+        <Text color={c.text} wrap="truncate-end">
           {parts.length === 0 ? '사용량: 첫 응답을 받으면 표시돼요' : null}
           {parts.map((part, i) => {
             const words = resetWords(part)
             return (
               <Text key={part.name}>
                 {i > 0 ? (
-                  <Text color="#ffffff" weight="bold">
+                  <Text color={c.sep} weight="bold">
                     {SEP}
                   </Text>
                 ) : null}
                 <Text weight="medium">{part.name}</Text>
-                <Text weight="medium" color={barColor(part.percent)}>{` ${part.pct} `}</Text>
-                <Text color={barColor(part.percent)}>{'■'.repeat(part.filled)}</Text>
-                <Text color={BAR_EMPTY}>{'■'.repeat(BAR - part.filled)}</Text>
-                {words === undefined ? null : `  ${words}`}
+                <Text weight="medium" color={c.bar(part.percent)}>{` ${part.pct} `}</Text>
+                <Text color={c.bar(part.percent)}>{'■'.repeat(part.filled)}</Text>
+                <Text color={c.empty}>{'■'.repeat(BAR - part.filled)}</Text>
+                {words === undefined ? null : <Text color={c.muted}>{`  ${words}`}</Text>}
               </Text>
             )
           })}

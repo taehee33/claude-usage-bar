@@ -11,7 +11,7 @@ A mod that shows your 5-hour and weekly Claude Code usage in one centered line j
 ![Colors change with usage: green under 50%, yellow from 50%, red from 80%](docs/colors.jpg)
 
 - The bar has 10 cells; each 10% of usage fills one. Empty cells are the same ■ in dark gray.
-- The percent and the bar are green under 50%, yellow from 50%, and red from 80%. The 5-hour and weekly parts are colored separately.
+- The percent and the bar are green under 40%, yellow from 40%, and red from 70%. The 5-hour and weekly parts are colored separately.
 - The reset time shows the weekday, in your computer's time zone, and the line redraws every minute.
 
 The line is written in Korean: `5시간` is the 5-hour limit, `주간` the weekly limit, and `(수) 오전 3:20에 초기화` means "resets Wed 3:20 AM".
